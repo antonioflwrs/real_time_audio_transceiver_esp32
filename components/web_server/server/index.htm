@@ -1,0 +1,130 @@
+<html>
+    <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="plotly.js"></script> 
+    <link rel="stylesheet" href="bootst.css">    
+    </head>
+    <body>
+    <div class="row">
+        <div class='col'>
+            <button type="button" class="btn btn-primary btn-block large-font" id="az_ccw"
+                onclick="StartAdquisition()">Start</button>
+        </div>
+        <div class='col'>
+            <button type="button" class="btn btn-primary btn-block large-font" id="az_cw"
+                onclick="StopAdquisition()">Stop</button>
+        </div>
+        <div class='col'>
+            <iframe id="my_iframe" style="display:none;"></iframe>
+            <script>
+            function Download(url) {
+                document.getElementById('my_iframe').src = url;
+            };
+            </script>
+            <button type="button" class="btn btn-primary btn-block large-font" id="az_cw"
+                onclick="Download(dat_file)">Download DATA file</button>
+                <button type="button" class="btn btn-primary btn-block large-font" id="az_cw"
+                onclick="javascript:location.href='/web/OTA.HTM'">Firmware Update</button>     
+                <button type="button" class="btn btn-primary btn-block large-font" id="az_cw"
+                onclick="javascript:location.href='/data/'">Acquisition Database</button>                            
+        </div>
+    </div>  
+    <div class="row">    
+        <div id="graph1" align="center" style="width:1200px;"></div>
+        <div id="graph2" align="center" style="width:1200px;"></div>
+        <div id="graph3" align="center" style="width:1200px;"></div>
+        <div id="graph4" align="center" style="width:1200px;"></div>
+        <div id="graph5" align="center" style="width:1200px;"></div>
+        <div id="graph6" align="center" style="width:1200px;"></div> 
+    </div>
+        <script>
+		    var value;
+            var websocket = new WebSocket('ws://'+location.hostname+'/ham_msg');
+            var cnt = 0;
+            var StartAdquisition, StopAdquisition;
+            var dat_file = '';
+            var file;
+            var first_time = true;
+
+            websocket.binaryType = 'arraybuffer';
+
+            //Start Adquisition
+            StartAdquisition = function StartAdquisition(){  
+                Plotly.newPlot("graph1", [{x:[0], y:[0], mode: 'line'}]);
+                Plotly.newPlot("graph2", [{x:[0], y:[0], mode: 'line'}]);
+                Plotly.newPlot("graph3", [{x:[0], y:[0], mode: 'line'}]);
+                Plotly.newPlot("graph4", [{x:[0], y:[0], mode: 'line'}]);
+                Plotly.newPlot("graph5", [{x:[0], y:[0], mode: 'line'}]);
+                Plotly.newPlot("graph6", [{x:[0], y:[0], mode: 'line'}]);                           
+                websocket.send("S"); 
+            };            
+
+            //Stop Adquisition
+            StopAdquisition = function StopAdquisition(){
+                first_time = false;
+                websocket.send("H"); 
+            };           
+
+			websocket.onopen = function(evt) {
+			  console.log('WebSocket connection opened');
+			  websocket.send("It's open! Hooray!!!");
+
+            // window.setInterval(function () {
+			// 	if (websocket.readyState === WebSocket.OPEN) websocket.send('L');
+            // }, 200);              
+			}
+
+            websocket.onmessage = function(evt) {	
+              var buffer = new Int16Array(evt.data);
+              var len = buffer.length;
+
+              if (first_time) {
+                file = String.fromCharCode.apply(null, new Uint8Array(evt.data));
+                file = file.substring(0,12);
+                console.log(file);
+                dat_file = 'http://'+ window.location.hostname + '/data/' + file; 
+                console.log("Received: " + dat_file);                
+                first_time = false;
+              } else {
+            //  var cnt,j;
+              console.log("Block size: " + len);
+				if (len != 9) return;
+
+         //     if (buffer[0] == -1) {
+       //           j=0;
+      //          for (i=0;i<len;i+=9,j++) {
+                     let val1 = buffer[3];
+                     let val2 = buffer[4];
+                     let val3 = buffer[5];
+                     let val4 = buffer[6];
+                     let val5 = buffer[7];
+                     let val6 = buffer[8];
+                     let ejex = buffer[2]*65535 + buffer[1];                            
+              //      }
+                Plotly.extendTraces('graph1',{ x:[[ejex]], y:[[val1]]}, [0]);
+                Plotly.extendTraces('graph2',{ x:[[ejex]], y:[[val2]]}, [0]);
+                Plotly.extendTraces('graph3',{ x:[[ejex]], y:[[val3]]}, [0]);
+                Plotly.extendTraces('graph4',{ x:[[ejex]], y:[[val4]]}, [0]);
+                Plotly.extendTraces('graph5',{ x:[[ejex]], y:[[val5]]}, [0]);
+                Plotly.extendTraces('graph6',{ x:[[ejex]], y:[[val6]]}, [0]);
+                }                                          
+			}
+
+            // ws.onclose = function(e) {
+            //     console.log('Socket is closed. Reconnect will be attempted in 1 second.', e.reason);
+            //     setTimeout(function() {
+            //         connect();
+            //     }, 1000);
+            // };
+
+            // ws.onerror = function(err) {
+            //     console.error('Socket encountered error: ', err.message, 'Closing socket');
+            //     ws.close();
+            // };            
+
+            // window.setInterval(function () {
+			// 	if (websocket.readyState === WebSocket.OPEN) websocket.send('L');
+            // }, 200);
+        </script>
+    </body>
+</html>

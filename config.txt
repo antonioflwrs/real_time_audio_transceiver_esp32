@@ -1,0 +1,12 @@
+Serial flasher config -> Flash size -> 16M
+Partition Table -> Partition Table -> Custom partition table CSV
+Component Config -> FreeRTOS -> Kernel -> USE trace facility
+Component Config -> FreeRTOS -> Kernel -> GENERATE run time stats
+Component Config -> New SPIFFS -> Size of per-file metadata field = 5
+Component Config -> HTTP Server -> WebSocket server support
+Component Config -> HTTP Server -> Max HTTP Request Header Length = 1024
+Component Config -> HTTP Server -> Max HTTP URI Length = 1024
+Component Config -> ESP32-system-settings -> CPU frequency -> 240 MHz
+Component Config -> ESP32 PSRAM -> Support for external, SPI-connected RAM 
+Component Config -> ESP32 PSRAM -> SPI RAM config -> Ignore PSRAM when not found 
+Component Config -> ESP32 PSRAM -> SPI RAM config -> Make RAM allocatable using heap_caps_malloc(..., MALLOC_CAP_SPIRAM)

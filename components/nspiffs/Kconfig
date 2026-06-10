@@ -1,0 +1,173 @@
+menu "New NSPIFFS Configuration"
+
+config NSPIFFS_MAX_PARTITIONS
+    int "Maximum Number of Partitions"
+    default 3
+    range 1 10
+    help
+        Define maximum number of partitions that can be mounted.
+
+menu "NSPIFFS Cache Configuration"
+config NSPIFFS_CACHE
+    bool "Enable NSPIFFS Cache"
+    default "y"
+    help
+        Enables/disable memory read caching of nucleus file system 
+        operations.
+
+config NSPIFFS_CACHE_WR
+    bool "Enable NSPIFFS Write Caching"
+    default "y"
+    depends on NSPIFFS_CACHE
+    help
+        Enables memory write caching for file descriptors in hydrogen.
+
+config NSPIFFS_CACHE_STATS
+    bool "Enable NSPIFFS Cache Statistics"
+    default "n"
+    depends on NSPIFFS_CACHE
+    help
+        Enable/disable statistics on caching. Debug/test purpose only.
+
+endmenu
+
+config NSPIFFS_PAGE_CHECK
+    bool "Enable NSPIFFS Page Check"
+    default "y"
+    help
+        Always check header of each accessed page to ensure consistent state.
+        If enabled it will increase number of reads from flash, especially
+        if cache is disabled.
+
+config NSPIFFS_GC_MAX_RUNS
+    int "Set Maximum GC Runs"
+    default 10
+    range 1 255
+    help
+        Define maximum number of GC runs to perform to reach desired free pages.
+
+config NSPIFFS_GC_STATS
+    bool "Enable NSPIFFS GC Statistics"
+    default "n"
+    help
+        Enable/disable statistics on gc. Debug/test purpose only.
+
+config NSPIFFS_PAGE_SIZE
+	int "NSPIFFS logical page size"
+	default 256
+	range 256 1024
+	help
+		Logical page size of NSPIFFS partition, in bytes. Must be multiple
+		of flash page size (which is usually 256 bytes).
+		Larger page sizes reduce overhead when storing large files, and
+		improve filesystem performance when reading large files.
+		Smaller page sizes reduce overhead when storing small (< page size)
+		files.
+
+config NSPIFFS_OBJ_NAME_LEN
+    int "Set NSPIFFS Maximum Name Length"
+    default 32
+    range 1 256
+    help
+        Object name maximum length. Note that this length include the 
+        zero-termination character, meaning maximum string of characters
+        can at most be NSPIFFS_OBJ_NAME_LEN - 1.
+        
+        NSPIFFS_OBJ_NAME_LEN + NSPIFFS_META_LENGTH should not exceed
+        NSPIFFS_PAGE_SIZE - 64.
+
+config NSPIFFS_USE_MAGIC
+    bool "Enable NSPIFFS Filesystem Magic"
+    default "y"
+    help
+        Enable this to have an identifiable NSPIFFS filesystem. 
+        This will look for a magic in all sectors to determine if this
+        is a valid NSPIFFS system or not at mount time.
+
+config NSPIFFS_USE_MAGIC_LENGTH
+    bool "Enable NSPIFFS Filesystem Length Magic"
+    default "y"
+    depends on NSPIFFS_USE_MAGIC
+    help
+        If this option is enabled, the magic will also be dependent 
+        on the length of the filesystem. For example, a filesystem 
+        configured and formatted for 4 megabytes will not be accepted 
+        for mounting with a configuration defining the filesystem as 2 megabytes.
+
+config NSPIFFS_META_LENGTH
+    int "Size of per-file metadata field"
+    default 9
+    range 0 64
+    help
+        This option sets the number of extra bytes stored in the file header.
+        These bytes can be used in an application-specific manner.
+        Set this to at least 4 bytes to enable support for saving file
+        modification time.
+        
+        NSPIFFS_OBJ_NAME_LEN + NSPIFFS_META_LENGTH should not exceed
+        NSPIFFS_PAGE_SIZE - 64.
+
+config NSPIFFS_USE_MTIME
+    bool "Save file modification time"
+    default "y"
+    depends on (!NSPIFFS_USE_DIR && NSPIFFS_META_LENGTH >= 4) || (NSPIFFS_USE_DIR && NSPIFFS_META_LENGTH >= 5)
+    help
+        If enabled, then the first 4 bytes of per-file metadata will be used
+        to store file modification time (mtime), accessible through
+        stat/fstat functions.
+        Modification time is updated when the file is opened.
+
+config NSPIFFS_USE_DIR
+    bool "Enable directories"
+    default "y"
+    depends on NSPIFFS_META_LENGTH >= 1
+    help
+        If enabled, directory support will be enabled in NSPIFFS.
+        Directory create/remove functions will be accessible through
+        mkdir/rmdir functions.
+        One additional byte of per-file metadata will be used
+        to store file the file type (regular file/directory)
+
+menu "Debug Configuration"
+
+config NSPIFFS_DBG
+    bool "Enable general NSPIFFS debug"
+    default "n"
+    help
+        Enabling this option will print general debug mesages to the console.
+
+config NSPIFFS_API_DBG
+    bool "Enable NSPIFFS API debug"
+    default "n"
+    help
+        Enabling this option will print API debug mesages to the console.
+
+config NSPIFFS_GC_DBG
+    bool "Enable NSPIFFS Garbage Cleaner debug"
+    default "n"
+    help
+        Enabling this option will print GC debug mesages to the console.
+
+config NSPIFFS_CACHE_DBG
+    bool "Enable NSPIFFS Cache debug"
+    default "n"
+    depends on NSPIFFS_CACHE
+    help
+        Enabling this option will print cache debug mesages to the console.
+
+config NSPIFFS_CHECK_DBG
+    bool "Enable NSPIFFS Filesystem Check debug"
+    default "n"
+    help
+        Enabling this option will print Filesystem Check debug mesages
+        to the console.
+
+config NNSPIFFS_TEST_VISUALISATION
+    bool "Enable NNSPIFFS Filesystem Visualization"
+    default "n"
+    help
+        Enable this option to enable NNSPIFFS_vis function in the API.
+
+endmenu
+
+endmenu

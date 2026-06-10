@@ -1,0 +1,510 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Web Interface</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+</head>
+<body>
+    <div id="autorx_header"><h2><center>Station Control</center></h2></div>   
+   
+<form name="theForm">
+<br>
+    <div class="container-fluid" style="font-size:24px">
+        <div class="row row-cols-4">
+            <div class="col"> 
+				<label class="form-check-label" >RIG Switch:</label><br /> 	
+				 <div class="form-check"> 	
+				<input type="radio" id="_rig1" name="rig" value="0">
+				 <label class="form-check-label" for="_rig1">TS-2000 </label>
+				  </div>
+				<div class="form-check">				  
+				<input  type="radio" id="_rig2" name="rig" value="1">
+				 <label class="form-check-label" for="_rig2">ICOM 756 </label>
+				  </div>
+				<div class="form-check">				  
+				<input  type="radio" id="_rig3" name="rig" value="2">
+				 <label class="form-check-label" for="_rig3">FT-991A </label>
+				  </div>
+				<div class="form-check">				  
+				<input  type="radio" id="_rig4" name="rig" value="3">
+				<label class="form-check-label" for="_rig4">IC-705 </label>
+				  </div>  				
+			</div>
+            <div class="col">
+				<label class="form-check-label">HF Switch:</label><br /> 
+				<div class="form-check">				
+				<input type="radio" id="_chf1" name="chf" value="0">
+				<label class="form-check-label" for="_chf1"> Dipolo 80m </label>
+				</div>
+				<div class="form-check">				
+				<input  type="radio" id="_chf2" name="chf" value="1">
+				<label class="form-check-label" for="_chf2"> Dipolo 40m </label>
+				</div> 
+				<div class="form-check">				
+				<input  type="radio" id="_chf3" name="chf" value="2">
+				<label class="form-check-label" for="_chf3"> Dipolo 60m </label>
+				</div> 
+				<div class="form-check"> 				
+				<input  type="radio" id="_chf4" name="chf" value="3">
+				<label class="form-check-label" for="_chf4"> Mini-Beam </label>
+				</div>				
+			</div>
+            <div class="col">
+				 <label class="form-check-label">Previo:</label><br /> 	 
+				 <div class="form-check"> 
+				 <input type="checkbox" id="_prev1" name="previo" value="1">
+				 <label class="form-check-label" for="_prev1"> VHF </label>
+				 </div>
+				 <div class="form-check">  
+				 <input  type="checkbox" id="_prev2" name="previo" value="2">
+				 <label class="form-check-label" for="_prev2"> UHF </label>
+				 </div>
+				 <div class="form-check">   
+				 <input  type="checkbox" id="_prev3" name="previo" value="3">
+				 <label class="form-check-label" for="_prev3"> SHF </label>
+				 </div>
+			     <div class="form-check">   
+				 <input type="checkbox" id="_prev4" name="previo" value="4">
+				 <label class="form-check-label" for="_prev4">XHF </label>
+				 </div>		
+			</div>
+            <div class="col">
+				<label class="form-check-label">Aux:</label><br />
+ 				 <div class="form-check">
+				 <input type="checkbox" id="_aux1" name="aux" value="1">
+				 <label class="form-check-label" for="_aux1">Discono</label>
+				 </div>
+				 <div class="form-check">   
+				 <input type="checkbox" id="_aux2" name="aux" value="2">
+				 <label class="form-check-label" for="_aux2">Colineal</label>
+				 </div>
+				 <div class="form-check">   
+				 <input type="checkbox" id="_aux3" name="aux" value="3">
+				 <label class="form-check-label" for="_aux3">LNA Discono</label>
+				 </div>
+				 <div class="form-check">   
+				 <input type="checkbox" id="_aux4" name="aux" value="4">
+				 <label class="form-check-label" for="_aux4">Aux</label>
+				 </div> 
+			</div> 
+		</div>
+	</div> 		
+</center> 
+<br>	
+    <div id="autorx_header"><h2><center>Rotor KR-800S</center></h2></div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col">
+                <canvas id="gauge-az"></canvas>
+            </div>
+            <div class="col">
+                <div class="row">
+                    <div class="col">
+                        <h1><div id="az">Azimuth:</div></h1>
+                    </div>
+                    <div class="col">
+                        <h1><div id="az_pos"></div></h1>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <h1><div id="az">Target:</div></h1>
+                    </div>
+                    <div class="col">
+                        <h1><div id="az_target_pos"></div></h1>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <h1><div id="az_legend"></div></h1>
+                    </div>
+                    <div class="col">
+                        <h1><div id="az_distance"></div></h1>
+                    </div>
+                </div>				
+                <div class="row">
+                    <div class='col'>
+                        <button type="button" class="btn btn-primary btn-block large-font" id="az_ccw"
+                            onclick="updateSetpoint(-increment)">-10</button>
+                    </div>
+                    <div class='col'>
+                        <button type="button" class="btn btn-primary btn-block large-font" id="az_cw"
+                            onclick="updateSetpoint(+increment)">+10</button>
+                    </div>
+                </div>
+                <br>
+                <div class="form-row">
+                    <div class="col">
+                        <input type="number" class="form-control form-control-lg large-font" placeholder="" id="az_form">
+                    </div>					
+                    <div class="col">
+                        <button type="button" class="btn btn-primary btn-block large-font" id="az_form_confirm"
+                            onclick="updateSetpointAbs(document.getElementById('az_form').value)">GO</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="col">
+                        <input type="text" class="form-control form-control-lg large-font" id="locator_form">
+                    </div>					
+                    <div class="col">
+                        <button type="button" class="btn btn-primary btn-block large-font" id="az_form_confirm"
+                            onclick="updateSetpointLocator(document.getElementById('locator_form').value)">GO</button>
+                    </div>
+                </div>				
+            </div>
+        </div>
+    </div>
+<br>
+    <div class="container">
+        <button type="button" class="btn btn-danger btn-block large-font" id="halt"
+            onclick="haltRotator()">HALT</button>
+    </div>
+    <script src="gauge.js"></script>
+
+    <script type="text/javascript" charset="utf-8">
+		var str_chr_up = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";                          // Constants.
+		var str_chr_lo = "abcdefghijklmnopqrstuvwxyz";
+		var str_num = "0123456789";	
+        var updateSetpoint, updateSetpointAbs, updateSetpointLocator, haltRotator;
+        var increment = 10;
+		var value;
+		var lat_dec, lon_dec;
+
+		document.addEventListener("DOMContentLoaded", function(event) {
+            var gaugeAz = new RadialGauge({
+                renderTo: 'gauge-az',
+                title: "Azimuth",
+                height: 400,
+                minValue: 0,
+                maxValue: 360,
+                majorTicks: [0, 45, 90, 135, 180, 235, 270, 315, 0],
+                minorTicks: 9,
+                ticksAngle: 360,
+                startAngle: 180,
+                strokeTicks: true,
+                highlights: false,
+                colorPlate: "#fff",
+                colorMajorTicks: "#000000",
+                colorMinorTicks: "#aaa",
+                colorNumbers: "#333",
+                colorNeedle: "rgba(255, 0, 0, 1)",
+                colorNeedleEnd: "rgba(255, 0, 0, 1)",
+                valueBox: false,
+                valueTextShadow: false,
+                valueInt: 3,
+                valueDec: 0,
+                colorCircleInner: "#fff",
+                colorNeedleCircleOuter: "#ccc",
+                needleCircleSize: 10,
+                needleCircleInner: false,
+                needleCircleOuter: true,
+                needleType: "arrow",
+                needleStart: 0,
+                needleEnd: 100,
+                needleWidth: 5,
+                borders: false,
+                borderInnerWidth: 3,
+                borderMiddleWidth: 0,
+                borderOuterWidth: 0,
+                colorBorderInner: "#aaa",
+                colorNeedleShadowDown: false,
+                borderShadowWidth: 0,
+                animation: false, //!!window.requestAnimationFrame,
+                animationRule: "linear",
+                animationDuration: 10
+            }).draw();
+
+
+			var websocket = new WebSocket('wss://'+location.hostname+'/ham_msg');
+
+            //
+            // Event handlers
+            //
+
+            // Handle a position update.		
+			
+			websocket.onopen = function(evt) {
+			  console.log('WebSocket connection opened');
+			  websocket.send("It's open! Hooray!!!");
+
+            	window.setInterval(function () {
+			 		if (websocket.readyState === WebSocket.OPEN) websocket.send('L');
+             	}, 1000);			  
+			}
+
+			websocket.onmessage = function(evt) {
+			  var msg = evt.data;		  
+			  switch(msg.charAt(0)) {
+				case 'L':
+				  value = parseInt(msg.replace(/[^0-9\.]/g, ''), 10);
+				  document.getElementById('az_pos').textContent=value;
+				  gaugeAz.value = value;
+				  break;
+				case 'M':
+				  document.theForm.elements['_rig1'].checked = false;
+				  document.theForm.elements['_rig2'].checked = false;
+				  document.theForm.elements['_rig3'].checked = false;
+				  document.theForm.elements['_rig4'].checked = false;				
+				  switch(msg.charAt(1)) {
+					case '0': document.theForm.elements['_rig1'].checked = true;
+					break;
+					case '1': document.theForm.elements['_rig2'].checked = true;
+					break;
+					case '2': document.theForm.elements['_rig3'].checked = true;
+					break;
+					case '3': document.theForm.elements['_rig4'].checked = true;
+					break;
+					default:
+					break;
+				  }
+				  break;
+				case 'C':
+				  document.theForm.elements['_chf1'].checked = false;
+				  document.theForm.elements['_chf2'].checked = false;
+				  document.theForm.elements['_chf3'].checked = false;
+				  document.theForm.elements['_chf4'].checked = false;
+				  switch(msg.charAt(1)) {
+					case '0': document.theForm.elements['_chf1'].checked = true;
+					break;
+					case '1': document.theForm.elements['_chf2'].checked = true;
+					break;
+					case '2': document.theForm.elements['_chf3'].checked = true;
+					break;
+					case '3': document.theForm.elements['_chf4'].checked = true;
+					break;
+					default:
+					break;
+				  }
+				  break;
+				case 'D': if (msg.charAt(1)=='1') document.theForm.elements['_prev1'].checked = true;
+						  else document.theForm.elements['_prev1'].checked = false;
+						  break;
+				case 'E': if (msg.charAt(1)=='1') document.theForm.elements['_prev2'].checked = true;
+						  else document.theForm.elements['_prev2'].checked = false;
+						  break;
+				case 'F': if (msg.charAt(1)=='1') document.theForm.elements['_prev3'].checked = true;
+						  else document.theForm.elements['_prev3'].checked = false;
+					break;
+				case 'G': if (msg.charAt(1)=='1') document.theForm.elements['_prev4'].checked = true;
+						  else document.theForm.elements['_prev4'].checked = false;
+					break;
+				case 'H': if (msg.charAt(1)=='1') document.theForm.elements['_aux1'].checked = true;
+						  else document.theForm.elements['_aux1'].checked = false;
+					break;
+				case 'I': if (msg.charAt(1)=='1') document.theForm.elements['_aux2'].checked = true;
+						  else document.theForm.elements['_aux2'].checked = false;
+					break;
+				case 'J': if (msg.charAt(1)=='1') document.theForm.elements['_aux3'].checked = true;
+						  else document.theForm.elements['_aux3'].checked = false;
+					break;
+				case 'K': if (msg.charAt(1)=='1') document.theForm.elements['_aux4'].checked = true;
+						  else document.theForm.elements['_aux4'].checked = false;
+					break;					
+				default:
+				  break;
+			  }
+			}
+
+            //
+            // Button callback functions. Fairly self explanatory.
+            //
+
+			document.theForm.elements['_rig1'].checked = true;
+			document.theForm.elements['_chf1'].checked = true;
+
+			var rad = document.theForm.rig;
+			var prev = null;
+			for (var i = 0; i < rad.length; i++) {
+				rad[i].addEventListener('change', function() {
+					rbs1 = document.theForm.rig;
+					let selectedValue;
+					for (const rb of rbs1) {
+						if (rb.checked) {
+							selectedValue = rb.value;
+							break;
+						}
+					}
+					websocket.send("M" + selectedValue); 
+				});
+			}
+
+			rad = document.theForm.chf;
+			prev = null;
+			for (var i = 0; i < rad.length; i++) {
+				rad[i].addEventListener('change', function() {
+					rbs1 = document.theForm.chf;
+					let selectedValue;
+					for (const rb of rbs1) {
+						if (rb.checked) {
+							selectedValue = rb.value;
+							break;
+						}
+					}
+					websocket.send("C" + selectedValue); 
+				});
+			}
+			
+			document.theForm.elements['_prev1'].onclick = function(){ 
+				if ((this).checked == true) websocket.send("D1");
+				else websocket.send("D0");
+			};
+			document.theForm.elements['_prev2'].onclick = function(){ 
+				if ((this).checked == true) websocket.send("E1");
+				else websocket.send("E0");
+			};
+			document.theForm.elements['_prev3'].onclick = function(){ 
+				if ((this).checked == true) websocket.send("F1");
+				else websocket.send("F0");
+			};
+			document.theForm.elements['_prev4'].onclick = function(){ 
+				if ((this).checked == true) websocket.send("G1");
+				else websocket.send("G0");
+			};
+			document.theForm.elements['_aux1'].onclick = function(){ 
+				if ((this).checked == true) websocket.send("H1");
+				else websocket.send("H0");
+			};
+			document.theForm.elements['_aux2'].onclick = function(){ 
+				if ((this).checked == true) websocket.send("I1");
+				else websocket.send("I0");
+			};
+			document.theForm.elements['_aux3'].onclick = function(){ 
+				if ((this).checked == true) websocket.send("J1");
+				else websocket.send("J0");
+			};				
+			document.theForm.elements['_aux4'].onclick = function(){ 
+				if ((this).checked == true) websocket.send("K1");
+				else websocket.send("K0");
+			};				
+
+            //update setpoint with increment
+            updateSetpoint = function updateSetpoint(delta_val){
+				document.getElementById('az_legend').textContent="";
+				document.getElementById('az_distance').textContent="";
+				document.getElementById('az_target_pos').textContent=value+delta_val;
+                websocket.send("R" + delta_val); 
+            };
+
+            //update setpoint with absolute rotor values
+            updateSetpointAbs = function updateSetpointAbs(val){
+				document.getElementById('az_legend').textContent="";
+				document.getElementById('az_distance').textContent="";
+				document.getElementById('az_target_pos').textContent=val;
+                websocket.send("A" + val); 
+            };
+
+			function cmd_calculate_dec_dms(qth)
+			{
+				var lat, lon, qth;
+				var deg, min, sec;
+
+				if ((qth.length != 4) && (qth.length != 6))                 // Verify string length: only 4 and 6 character strings are accepted.
+				{
+					alert("Please enter a valid 4 or 6 characters QTH locator.");
+					return(1);
+				}
+
+				qth = qth.toUpperCase();                                    // Convert to upper case.
+
+				if ((qth.charAt(0) < 'A') || (qth.charAt(0) > 'S') || (qth.charAt(1) < 'A') || (qth.charAt(1) > 'S') ||
+					(qth.charAt(2) < '0') || (qth.charAt(2) > '9') || (qth.charAt(3) < '0') || (qth.charAt(3) > '9'))
+				{                                                           // Make sure the locator is composed by twho characters and two digits.
+					alert("Please enter a valid 4 or 6 characters QTH locator.");
+					return(1);
+				}
+
+				if ((qth.length == 6) && (qth.charAt(4) < 'A') || (qth.charAt(4) > 'X') ||
+					(qth.charAt(5) < 'A') || (qth.charAt(5) > 'X'))         // For 6 characters locators, make sure the last two are letters.
+				{
+					alert("Please enter a valid 4 or 6 characters QTH locator.");
+					return(1);
+				}
+
+				lat = str_chr_up.indexOf(qth.charAt(1)) * 10;               // 2nd digit: 10deg latitude slot.
+				lon = str_chr_up.indexOf(qth.charAt(0)) * 20;               // 1st digit: 20deg longitude slot.
+				lat += str_num.indexOf(qth.charAt(3)) * 1;                  // 4th digit: 1deg latitude slot.
+				lon += str_num.indexOf(qth.charAt(2)) * 2;                  // 3rd digit: 2deg longitude slot.
+				if (qth.length == 6)
+				{
+					lat += str_chr_up.indexOf(qth.charAt(5)) * 2.5 / 60;    // 6th digit: 2.5min latitude slot.
+					lon += str_chr_up.indexOf(qth.charAt(4)) * 5 / 60;      // 5th digit: 5min longitude slot.
+				}
+
+				if (qth.length == 4)                                        // Get coordinates of the center of the square.
+				{
+					lat += 0.5 * 1;
+					lon += 0.5 * 2;
+				}
+				else
+				{
+					lat += 0.5 * 2.5 / 60;
+					lon += 0.5 * 5 / 60;
+				}
+
+				lat -= 90;                                                  // Locator lat/lon origin shift.
+				lon -= 180;
+
+				lat_dec = lat.toFixed(3);  // Display result (rounded to 3 decimal digits).
+				lon_dec = lon.toFixed(3);
+
+				return(0);
+			}
+
+            //update setpoint with locator values
+            updateSetpointLocator = function updateSetpointLocator(val){
+				cmd_calculate_dec_dms("IM67MG");
+				lat1=lat_dec;lon1=lon_dec;			
+				cmd_calculate_dec_dms(val);
+				lat2=lat_dec;lon2=lon_dec;			
+				const R = 6371e3; // metres
+				const fi1 = lat1 * Math.PI/180; // fi, landa in radians
+				const fi2 = lat2 * Math.PI/180;
+				const deltafi = (lat2-lat1) * Math.PI/180;
+				const deltalanda = (lon2-lon1) * Math.PI/180;
+
+				const a = Math.sin(deltafi/2) * Math.sin(deltafi/2) +
+						Math.cos(fi1) * Math.cos(fi2) *
+						Math.sin(deltalanda/2) * Math.sin(deltalanda/2);
+				const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+
+				var d = (R * c)/1000; // in Km
+				d = d.toFixed(0);
+				
+				const y = Math.sin(deltalanda) * Math.cos(fi2);
+				const x = Math.cos(fi1)*Math.sin(fi2) -
+          					Math.sin(fi1)*Math.cos(fi2)*Math.cos(deltalanda);
+				const ro = Math.atan2(y, x);
+				var brng = (ro*180/Math.PI + 360) % 360; // in degrees
+
+				brng = brng.toFixed(0);
+				console.log("Distancia final: " + d + " metros.");
+				console.log("Bearing final: " + brng + " grados.");
+				d = d + " Km";
+				document.getElementById('az_legend').textContent="Distance: ";
+				document.getElementById('az_distance').textContent=d;
+				document.getElementById('az_target_pos').textContent=brng;
+                websocket.send("A" + brng); 
+            };			
+
+            haltRotator = function haltRotator(){
+                websocket.send("S");
+            }
+
+            // websocket.onclose = function(e) {
+            //     console.log('Socket is closed. Reconnect will be attempted in 1 second.', e.reason);
+            //     setTimeout(function() {
+            //         window.location.reload(true); 
+            //     }, 1000);
+            // };
+
+            // websocket.onerror = function(err) {
+            //     console.error('Socket encountered error: ', err.message, 'Closing socket');
+            //     websocket.close();
+            // };  			
+
+        });
+    </script>
+</body>
+</html>
